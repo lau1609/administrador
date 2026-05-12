@@ -5,13 +5,15 @@ $server_source = "local"; // 'local' or 'remote'
 $hostname_connectMySql = "localhost";
 
 if($server_source == 'local'):
-$database_connectMySql = "atlas_bd";
+$rootPath = 'https://localhost/atlastest/';
+$database_connectMySql = "pueblost_bd";
 $username_connectMySql = "root";
 $password_connectMySql = "";
 else:
-$database_connectMySql = "u960560109_perfil_visitan";
-$username_connectMySql = "if0_34488716";
-$password_connectMySql = "2bw5y0gd";
+$rootPath = 'https://sitio/'; 
+$database_connectMySql = "atlas_bd";
+$username_connectMySql = "";
+$password_connectMySql = "";
 endif;
 // echo  $database_connectMySql, $username_connectMySql, $password_connectMySql;
 $connectMySql = new mysqli($hostname_connectMySql, $username_connectMySql, $password_connectMySql, $database_connectMySql);

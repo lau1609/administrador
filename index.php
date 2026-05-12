@@ -60,12 +60,4 @@
         <?php include_once("phpAssets/footer.php"); ?>
     
     </body>
-<script>
-// $(document).ready(function () {
-    console.log('vbf dj');
-
-    
-    
-
-</script>
 </html>

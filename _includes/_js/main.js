@@ -155,6 +155,9 @@ if(/(android|bb\d+|meego).+mobile|avantgo|bada\/|blackberry|blazer|compal|elaine
                                 '<select name="typImage" class="typImage" class="validate">'+
                                     ' <option value="" hidden>Tipo de imagen</option>'+
                                 '</select>'+
+                                '<select name="muniImg" class="muniImage" class="validate">'+
+                                    ' <option value="" hidden>Municipio</option>'+
+                                '</select>'+
                                 '<div class="urlImgAdd"></div>'+
                                 '<fieldset>'+
                                     '<legend>Imagen</legend>'+
@@ -435,7 +438,6 @@ $(document).ready(function() {
 
     $(document).on(clickHandler, '#addImage', function(e) {
         $('#aliIni').append(pop2);
-
         
         $.ajax({
             url: '_includes/_php/querys.php',
@@ -444,10 +446,15 @@ $(document).ready(function() {
             data: {typImage:true},
             success: function(data) {
                 console.log(data);
-                if (data.length > 0) {
-                    $.each(data, function(index, opcion) {
+                if (data['typImg'].length > 0 && data['munis'].length > 0) {
+                    $.each(data['typImg'], function(index, opcion) {
                         var optionElement = $('<option></option>').val(opcion.id).text(opcion.name);
                         $('select[name="typImage"]').append(optionElement);
+                    });
+
+                    $.each(data['munis'], function(index, opcion) {
+                        var optionElement = $('<option></option>').val(opcion.id).text(opcion.name);
+                        $('select[name="muniImg"]').append(optionElement);
                     });
 
                 } else {
@@ -657,8 +664,11 @@ $(document).ready(function() {
         console.log('editar');
         let id = $(this).attr('data-id');
         console.log(id);
+        // console.log(arrayPrin);
         let regId;
         let galery = Array();
+        
+
         for (let i = 0; i < arrayPrin.length; i++) {
             if (arrayPrin[i]['id'] === id) {
                 let url;
@@ -1113,7 +1123,7 @@ $(document).on('submit','#formAddImg',function(e){
                     
                         default:
                             $('.contAtractivo').html('<div class="contImgClose" ><img id="close2" data-cl="4" src="_images/borrar.png" alt=""></div>'+
-                                '<div class="contMessSave"><p>ERROR EN LA CARGA. Intente mas tarde</p></div>'
+                                '<div class="contMessSave"><p style="text-align: center;">ERROR EN LA CARGA. DETALLES: <br><span STYLE="color: gray">'+response+'</span></p></div>'
                             );
                             break;
                     }
@@ -1704,11 +1714,14 @@ function images() {
             }
         });
     });
-
+console.log('h fjunhdfjgtrehngfkohl,bk');
 
 
 function colors(){
-    fetch('../_images/SVG/fondoPQ.svg')
+    // console.log('h fjunhdfjk');
+    // const url = document.location.origin + '/' + window.location.pathname.split('/')[1] + '/administrador/_pdf/manual.pdf';
+    console.log('../_images/SVG/fondoPQ.svg');
+    fetch('administrador/_images/SVG/fondoPQ.svg')
         .then(response => response.text())
         .then(data => {
             $('#svgHolder').html(data);
